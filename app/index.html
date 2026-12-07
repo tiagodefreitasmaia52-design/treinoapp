@@ -44,14 +44,14 @@ button{cursor:pointer}
 
 /* Sticky top: tabs + days */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:10px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:3px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:3px}
 .tab{border:0;background:transparent;border-radius:7px;height:36px;font-weight:600;color:var(--muted)}
 .tab[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .days{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;padding:8px 0}
 .days[hidden]{display:none}
 .day{border:0;background:transparent;border-radius:8px;padding:6px 0 5px;display:flex;flex-direction:column;align-items:center;gap:1px;color:var(--muted);min-width:0}
 .day b{font-family:var(--display);font-size:17px;font-weight:600}
-.day span{font-size:11px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 2px}
+.day span{font-size:11px;line-height:1.15;max-width:100%;padding:0 2px;text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
 .day[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 .day.today b{text-decoration:underline;text-underline-offset:3px}
 
@@ -73,7 +73,7 @@ ol.list{list-style:none;margin:18px 0 0;padding:0}
 .rx{grid-column:2 / 4;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;color:var(--muted);font-size:14px}
 .rx strong{font-family:var(--display);font-size:20px;font-weight:600;color:var(--ink)}
 .tag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;color:var(--onTag)}
-.tag.rp{background:var(--red)} .tag.drop{background:var(--yellow)} .tag.gvt{background:var(--blue)} .tag.fst{background:var(--green)}
+.tag.rp{background:var(--red)} .tag.drop{background:var(--yellow)} .tag.gvt{background:var(--blue)} .tag.fst{background:var(--green)} .tag.ss{background:var(--ink)}
 .ex-body{padding:0 0 16px 44px}
 .ex-body[hidden]{display:none}
 .note,.tech,.last{margin:0 0 6px;font-size:14px}
@@ -105,6 +105,8 @@ ol.list{list-style:none;margin:18px 0 0;padding:0}
 .newhist{display:flex;gap:8px;align-items:flex-start;font-size:14px;color:var(--ink);background:var(--bg);border-radius:8px;padding:8px 10px}
 .newhist input{width:20px;height:20px;margin:1px 0 0;flex:none;accent-color:var(--blue)}
 .newhist[hidden]{display:none}
+.hint{margin:-4px 0 0;font-size:13px;color:var(--green);font-weight:500}
+.hint[hidden]{display:none}
 .addbtn{margin-top:12px;width:100%;height:48px;border:1px dashed var(--muted);background:transparent;border-radius:12px;font-weight:600;color:var(--ink)}
 .dangerlink{margin-top:16px;border:0;background:transparent;color:var(--red);font-weight:600;padding:8px 0}
 
@@ -142,6 +144,26 @@ ol.list{list-style:none;margin:18px 0 0;padding:0}
 .backup .btns .ghost{height:46px;padding:0 10px}
 .backup .btns .wide{grid-column:1 / -1}
 
+/* Splits */
+.splits{margin-top:18px;display:grid;gap:12px}
+.scard{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px;display:grid;gap:12px}
+.scard.active{border:2px solid var(--ink);padding:13px}
+.scard .stop{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.scard h2{font-family:var(--display);font-weight:700;font-size:28px;line-height:1;margin:0;overflow-wrap:anywhere}
+.badge{flex:none;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--ink);color:var(--bg)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.week div{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;padding:6px 0;border-radius:8px;background:var(--bg)}
+.week b{font-family:var(--display);font-size:15px;font-weight:600}
+.week span{font-size:11px;line-height:1.15;color:var(--muted);text-align:center;padding:0 2px;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.week .off b{color:var(--muted)}
+.scard .sub{margin:0;font-size:14px;color:var(--muted)}
+.sbtns{display:flex;flex-wrap:wrap;gap:8px}
+.sbtns .use{flex:1 1 100%;height:46px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:600}
+.sbtns .ghost{flex:1 1 0;padding:0 8px;font-size:14px}
+.sbtns .ghost.del{color:var(--red)}
+.rename{display:flex;gap:8px}
+.rename input{flex:1;min-width:0;height:42px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 10px;font-size:16px;color:var(--ink)}
+
 /* Timer */
 .timer{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--ink);color:var(--bg);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:12px;justify-content:center}
 .timer[hidden]{display:none}
@@ -161,6 +183,7 @@ ol.list{list-style:none;margin:18px 0 0;padding:0}
     <div class="tabs" role="group" aria-label="Seção">
       <button type="button" class="tab" id="tabTrain" aria-pressed="true">Treino</button>
       <button type="button" class="tab" id="tabEvo" aria-pressed="false">Evolução</button>
+      <button type="button" class="tab" id="tabSplits" aria-pressed="false">Divisão</button>
     </div>
     <nav class="days" id="days" aria-label="Dias da semana"></nav>
   </div>
@@ -179,7 +202,8 @@ const TECH = {
   rp:  {label:"Rest-pause", text:"Rest-pause na última série: falha, 15 respirações, falha, 15 respirações, falha."},
   drop:{label:"Drop set",   text:"Drop set na última série: falhou, tira ~25% da carga e vai à falha de novo, duas vezes."},
   gvt: {label:"10×10",      text:"Carga que você faria ~20 reps descansado. Completou as 10×10, sobe ~5% na próxima."},
-  fst: {label:"FST-7",      text:"7 séries com 30–45 s de descanso. Contraia o músculo entre as séries."}
+  fst: {label:"FST-7",      text:"7 séries com 30–45 s de descanso. Contraia o músculo entre as séries."},
+  ss:  {label:"Supersérie", text:"Supersérie com o próximo exercício: faça os dois em sequência e descanse só depois do segundo."}
 };
 const E = (id,name,sets,reps,rest,tech,note) => ({id,name,sets,reps,rest,tech:tech||"",note:note||""});
 const DEFAULT_PLAN = {
@@ -229,14 +253,26 @@ const DEFAULT_PLAN = {
   ]},
   0:null
 };
+// Arnold split: Peito e costas, Ombro e braços, Pernas, 2× na semana. Domingo fica para a corrida.
+// Os dias vêm sem exercícios: o Tiago escolhe os dele pelo botão Editar.
+const ARNOLD_DAYS = {
+  1:{name:"Peito e costas", meta:"Estilo Arnold: superséries de peito com costas.", ex:[]},
+  2:{name:"Ombro e braços", meta:"Estilo Arnold: superséries de bíceps com tríceps.", ex:[]},
+  3:{name:"Pernas", meta:"Foco em quadríceps, longe da corrida de domingo.", ex:[]},
+  4:{name:"Peito e costas", meta:"Estilo Arnold: superséries de peito com costas.", ex:[]},
+  5:{name:"Ombro e braços", meta:"Estilo Arnold: superséries de bíceps com tríceps.", ex:[]},
+  6:{name:"Pernas", meta:"Foco em posterior e glúteo, poupando o quadríceps para a corrida.", ex:[]},
+  0:null
+};
 const ORDER = [1,2,3,4,5,6,0];
 const ABBR = {0:"Dom",1:"Seg",2:"Ter",3:"Qua",4:"Qui",5:"Sex",6:"Sáb"};
 const FULL = {0:"Domingo",1:"Segunda-feira",2:"Terça-feira",3:"Quarta-feira",4:"Quinta-feira",5:"Sexta-feira",6:"Sábado"};
 
 /* ================= Storage (IndexedDB, só neste aparelho) ================= */
 // Tudo fica num único "armário" chave → valor:
-//   "plan"          → {days, archive}
-//   "hist:<id>"     → {sessions:[{d, s:[[kg,reps]]}]}
+//   "plan"          → {days, archive}  (os dias da divisão em uso)
+//   "splits"        → {active, list:[{id, name, days}]}  (todas as divisões salvas)
+//   "hist:<id>"     → {sessions:[{d, s:[[kg,reps]]}]}  (o histórico é por exercício, vale em qualquer divisão)
 //   "draft:<dia>"   → séries preenchidas e ainda não salvas
 //   "meta"          → {lastBackup}
 // Na abertura o app lê tudo para a memória (são poucos dados) e cada mudança é gravada no IndexedDB.
@@ -273,6 +309,10 @@ async function loadAll(){
 }
 function put(key, val){ mem.set(key, val); return tx("readwrite", s => s.put(val, key)); }
 function del(key){ mem.delete(key); return tx("readwrite", s => s.delete(key)); }
+async function putMany(entries){
+  await tx("readwrite", s => { entries.forEach(([k,v]) => s.put(v, k)); });
+  entries.forEach(([k,v]) => mem.set(k, v));
+}
 async function replaceAll(entries){
   await tx("readwrite", s => { s.clear(); entries.forEach(([k,v]) => s.put(v, k)); });
   mem.clear(); entries.forEach(([k,v]) => mem.set(k, v));
@@ -289,9 +329,12 @@ const hist = {};           // id -> [{d, s:[[kg,reps]]}]
 let draft = {};
 let day = new Date().getDay();
 const todayIdx = day;
-let view = "train";        // train | evo
+let view = "train";        // train | evo | splits
 let editing = null;        // working copy of a day while editing
 let evoId = null, evoMetric = "kg";
+let splits = null;         // {active, list:[{id, name, days}]}
+let renaming = null, delArmed = null;
+let known = new Map();     // nome normalizado -> {id, name}, usado na edição
 
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
 function isoToday(){ const d = new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
@@ -320,6 +363,59 @@ async function getHist(id){
   return hist[id];
 }
 
+/* ================= Divisões de treino ================= */
+function newSplitId(){ return "s" + Date.now().toString(36) + Math.random().toString(36).slice(2,6); }
+function blankDays(){ const d = {}; ORDER.forEach(i => d[i] = null); return d; }
+function normalizeSplits(doc){
+  if(!doc || !Array.isArray(doc.list)) return null;
+  const seen = new Set();
+  const list = doc.list.filter(s => s && typeof s === "object").map(s => {
+    let id = String(s.id || ""); if(!id || seen.has(id)) id = newSplitId();
+    seen.add(id);
+    return {id, name:(String(s.name || "").trim() || "Divisão").slice(0,40), days:normalizePlan(s.days)};
+  });
+  if(!list.length) return null;
+  const active = list.some(s => s.id === doc.active) ? String(doc.active) : list[0].id;
+  return {active, list};
+}
+function defaultSplits(days){
+  return {active:"s-ppl", list:[
+    {id:"s-ppl", name:"PPL + Upper/Lower", days:normalizePlan(days)},
+    {id:"s-arnold", name:"Arnold split", days:normalizePlan(ARNOLD_DAYS)}
+  ]};
+}
+function activeSplit(){ return splits ? splits.list.find(s => s.id === splits.active) : null; }
+// Cópia das divisões com a divisão em uso atualizada para o plano atual.
+function splitsWithPlan(){
+  const sp = clone(splits);
+  const a = sp.list.find(s => s.id === sp.active); if(a) a.days = clone(plan);
+  return sp;
+}
+function daysOf(s){ return splits && s.id === splits.active ? plan : s.days; }
+async function ensureSplits(){
+  splits = normalizeSplits(mem.get("splits"));
+  if(splits){ activeSplit().days = clone(plan); return; }
+  // Primeira abertura desta versão: o treino atual vira uma divisão salva e o Arnold split entra ao lado.
+  splits = defaultSplits(plan);
+  try{ await putMany([["splits", splits]]); }catch(e){}
+}
+// Grava o plano da divisão em uso e a lista de divisões numa só operação.
+async function persistPlan(){
+  const sp = splitsWithPlan();
+  await putMany([["plan", {days:plan, archive}], ["splits", sp]]);
+  splits = sp;
+}
+function normKey(s){ return String(s || "").trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " "); }
+// Todos os exercícios conhecidos, de todas as divisões e dos que saíram do treino.
+function knownExercises(){
+  const m = new Map();
+  const add = (id, name) => { const k = normKey(name); if(k && !m.has(k)) m.set(k, {id, name}); };
+  ORDER.forEach(i => { if(plan[i]) plan[i].ex.forEach(x => add(x.id, x.name)); });
+  if(splits) splits.list.forEach(s => { if(s.id !== splits.active) ORDER.forEach(i => { if(s.days[i]) s.days[i].ex.forEach(x => add(x.id, x.name)); }); });
+  Object.entries(archive).forEach(([id, n]) => add(id, n));
+  return m;
+}
+
 /* ================= Rendering: shell ================= */
 const $ = id => document.getElementById(id);
 function el(tag, cls, text){ const e = document.createElement(tag); if(cls) e.className = cls; if(text!=null) e.textContent = text; return e; }
@@ -327,10 +423,12 @@ function el(tag, cls, text){ const e = document.createElement(tag); if(cls) e.cl
 function renderTabs(){
   $("tabTrain").setAttribute("aria-pressed", String(view==="train"));
   $("tabEvo").setAttribute("aria-pressed", String(view==="evo"));
+  $("tabSplits").setAttribute("aria-pressed", String(view==="splits"));
   $("days").hidden = view !== "train";
 }
 $("tabTrain").addEventListener("click", () => { if(editing) return; view = "train"; render(); });
 $("tabEvo").addEventListener("click", () => { if(editing) return; view = "evo"; render(); });
+$("tabSplits").addEventListener("click", () => { if(editing) return; view = "splits"; renaming = null; delArmed = null; render(); window.scrollTo({top:0}); });
 
 function renderDays(){
   const nav = $("days"); nav.textContent = "";
@@ -349,6 +447,7 @@ function render(){
   renderDays();
   const main = $("main"); main.textContent = "";
   if(view === "evo") return renderEvo(main);
+  if(view === "splits") return renderSplits(main);
   if(editing) return renderEdit(main);
   renderTrain(main);
 }
@@ -386,13 +485,16 @@ function renderTrain(main){
   if(!p){
     headBlock(main, "Descanso", FULL[day]+".", "Editar", startEdit);
     const next = ORDER.slice(ORDER.indexOf(day)+1).concat(ORDER).find(i => plan[i]);
-    main.append(el("p", "rest-msg", next!==undefined ? "Dia de recuperação. Próximo treino: "+plan[next].name+" ("+ABBR[next]+")." : "Dia de recuperação."));
+    main.append(el("p", "rest-msg", next!==undefined
+      ? "Dia de recuperação. Próximo treino: "+plan[next].name+" ("+ABBR[next]+")."
+      : "Esta divisão ainda não tem treinos. Toque em Editar para montar este dia."));
     return;
   }
   headBlock(main, p.name, FULL[day] + (p.meta ? ". " + p.meta : "."), "Editar", startEdit);
   loadDraft();
   if(!p.ex.length){
     main.append(el("p", "empty", "Nenhum exercício neste dia. Toque em Editar para adicionar."));
+    return;
   } else {
     const ol = el("ol", "list");
     p.ex.forEach((ex, n) => ol.append(renderExercise(ex, n)));
@@ -441,6 +543,8 @@ function renderExercise(ex, n){
       s.done = !s.done; saveDraft();
       row.classList.toggle("done", s.done); c.setAttribute("aria-pressed", String(s.done));
       updateCount(ex, li, count);
+      // Supersérie: sem descanso entre os dois exercícios, o timer só roda depois do segundo.
+      if(s.done && ex.tech === "ss" && n < plan[day].ex.length-1) return;
       if(s.done){
         const lastSet = k === ex.sets-1;
         startTimer(lastSet ? 120 : ex.rest, lastSet ? "Fim de "+ex.name+". Próximo exercício." : ex.name+": série "+(k+2)+" de "+ex.sets);
@@ -529,6 +633,14 @@ function renderEdit(main){
   box.append(labeled("Nome do treino", nameI), labeled("Descrição", metaI));
   main.append(box);
 
+  // Sugestões com os exercícios que você já usou, em qualquer divisão.
+  known = knownExercises();
+  const dl = document.createElement("datalist"); dl.id = "exNames";
+  Array.from(known.values()).map(v => v.name).sort((a, b) => a.localeCompare(b, "pt-BR")).forEach(n => {
+    const o = document.createElement("option"); o.value = n; dl.append(o);
+  });
+  main.append(dl);
+
   editing.ex.forEach((x, i) => main.append(editCard(x, i)));
 
   const add = el("button", "addbtn", "+ Adicionar exercício"); add.type = "button";
@@ -574,14 +686,24 @@ function editCard(x, i){
   c.append(tools);
 
   const name = inp(x.name, {maxLength:80, placeholder:"Nome do exercício"});
+  name.setAttribute("list", "exNames");
   const nh = el("label", "newhist");
   const nhc = document.createElement("input"); nhc.type = "checkbox"; nhc.checked = x._newHist;
-  nhc.addEventListener("change", () => x._newHist = nhc.checked);
-  nh.append(nhc, el("span", null, "É outro exercício: começar o histórico de cargas do zero. Desmarque se só corrigiu o nome."));
-  const showNh = () => { nh.hidden = !(x._orig && x.name.trim() !== x._orig); };
-  name.addEventListener("input", () => { x.name = name.value; showNh(); });
-  showNh();
-  c.append(labeled("Exercício", name), nh);
+  const nhText = el("span");
+  nh.append(nhc, nhText);
+  const hint = el("p", "hint", "Esse exercício você já fez: o histórico de cargas continua.");
+  const refresh = () => {
+    const renamed = !!x._orig && x.name.trim() !== x._orig;
+    nh.hidden = !renamed;
+    nhText.textContent = "É outro exercício: o histórico de “" + (x._orig || "") + "” fica guardado à parte. Desmarque se só corrigiu o nome.";
+    const hit = known.get(normKey(x.name));
+    const reuses = !!hit && hit.id !== x.id && (!x._orig || (renamed && x._newHist));
+    hint.hidden = !(reuses && mem.has("hist:" + hit.id));
+  };
+  nhc.addEventListener("change", () => { x._newHist = nhc.checked; refresh(); });
+  name.addEventListener("input", () => { x.name = name.value; refresh(); });
+  refresh();
+  c.append(labeled("Exercício", name), nh, hint);
 
   const r3 = el("div", "row3");
   const sets = inp(x.sets, {inputMode:"numeric"}); sets.addEventListener("input", () => x.sets = sets.value);
@@ -591,7 +713,7 @@ function editCard(x, i){
   c.append(r3);
 
   const sel = document.createElement("select");
-  [["","Nenhuma"],["rp","Rest-pause"],["drop","Drop set"],["gvt","10×10"],["fst","FST-7"]].forEach(([v,t]) => {
+  [["","Nenhuma"],["ss","Supersérie com o próximo"],["rp","Rest-pause"],["drop","Drop set"],["gvt","10×10"],["fst","FST-7"]].forEach(([v,t]) => {
     const o = document.createElement("option"); o.value = v; o.textContent = t; if(x.tech===v) o.selected = true; sel.append(o);
   });
   sel.addEventListener("change", () => x.tech = sel.value);
@@ -605,14 +727,26 @@ function editCard(x, i){
 async function commitEdit(){
   const st = $("status");
   const prev = plan[day];
+  const oldPlan = plan, oldArchive = clone(archive);
   let next;
   if(editing._rest){ next = null; }
   else {
     const ex = editing.ex.filter(x => x.name.trim());
     if(!ex.length && editing.ex.length){ if(st){ st.classList.add("err"); st.textContent = "Dê um nome a pelo menos um exercício."; } return; }
+    const kn = knownExercises();
+    const used = new Set();
     next = {name:(editing.name||"Treino").trim() || "Treino", meta:(editing.meta||"").trim(), ex:ex.map(x => {
       let id = x.id;
-      if(x._orig && x.name.trim() !== x._orig && x._newHist){ archive[id] = x._orig; id = newId(); }
+      const renamed = !!x._orig && x.name.trim() !== x._orig;
+      if(!x._orig || (renamed && x._newHist)){
+        // Mesmo nome de um exercício que você já fez (em qualquer divisão): continua o histórico dele.
+        const hit = kn.get(normKey(x.name));
+        if(hit) id = hit.id;
+        else if(x._orig) id = newId();
+        if(x._orig && id !== x.id) archive[x.id] = x._orig;
+      }
+      if(used.has(id)) id = newId();
+      used.add(id);
       return {id, name:x.name.trim(), sets:Math.min(20,Math.max(1,parseInt(x.sets)||4)), reps:String(x.reps||"").trim(),
               rest:Math.min(600,Math.max(10,parseInt(x.rest)||90)), tech:x.tech||"", note:(x.note||"").trim()};
     })};
@@ -622,10 +756,9 @@ async function commitEdit(){
     prev.ex.forEach(x => { if(!keep.has(x.id) && !archive[x.id]) archive[x.id] = x.name; });
   }
   if(next) next.ex.forEach(x => { delete archive[x.id]; });
-  const oldPlan = plan, oldArchive = clone(archive);
   plan = Object.assign({}, plan, {[day]: next});
   try{
-    await save("plan", {days:plan, archive});
+    await persistPlan();
   }catch(e){
     plan = oldPlan; archive = oldArchive;
     if(st){ st.classList.add("err"); st.textContent = "Não deu para salvar as alterações neste aparelho. Tente de novo."; }
@@ -634,6 +767,144 @@ async function commitEdit(){
   editing = null;
   render();
   const s2 = $("status"); if(s2) s2.textContent = "Alterações salvas.";
+}
+
+/* ================= Splits view ================= */
+function renderSplits(main){
+  headBlock(main, "Divisão de treino", "Escolha a divisão em uso. As outras ficam salvas, com os exercícios e o histórico de cargas.", null);
+  const wrap = el("div", "splits");
+  splits.list.forEach(s => wrap.append(splitCard(s)));
+  main.append(wrap);
+
+  const add = el("button", "addbtn", "+ Nova divisão"); add.type = "button";
+  add.addEventListener("click", () => addSplit(null));
+  main.append(add);
+
+  const act = el("div", "save");
+  const st = el("div", "status"); st.id = "splitStatus"; st.setAttribute("aria-live","polite");
+  act.append(st, el("p", "mode", "Para montar os treinos de uma divisão, deixe ela em uso e toque em Editar em cada dia, na aba Treino."));
+  main.append(act);
+}
+function splitSay(msg, isErr){ const st = $("splitStatus"); if(st){ st.classList.toggle("err", !!isErr); st.textContent = msg; } }
+
+function splitCard(s){
+  const isActive = s.id === splits.active;
+  const days = daysOf(s);
+  const card = el("section", "scard" + (isActive ? " active" : ""));
+
+  const top = el("div", "stop");
+  if(renaming === s.id){
+    const f = el("form", "rename");
+    const i = inp(s.name, {maxLength:40}); i.setAttribute("aria-label", "Nome da divisão");
+    const ok = el("button", "ghost", "Salvar"); ok.type = "submit";
+    f.append(i, ok);
+    f.addEventListener("submit", ev => { ev.preventDefault(); renameSplit(s.id, i.value); });
+    top.append(f);
+    setTimeout(() => { i.focus(); i.select(); }, 0);
+  } else {
+    top.append(el("h2", null, s.name));
+    if(isActive) top.append(el("span", "badge", "Em uso"));
+  }
+  card.append(top);
+
+  const week = el("div", "week");
+  ORDER.forEach(i => {
+    const d = el("div", days[i] ? "" : "off");
+    d.append(el("b", null, ABBR[i]), el("span", null, days[i] ? days[i].name : "Folga"));
+    week.append(d);
+  });
+  card.append(week);
+
+  const trainDays = ORDER.filter(i => days[i]).length;
+  const ids = new Set(); ORDER.forEach(i => { if(days[i]) days[i].ex.forEach(x => ids.add(x.id)); });
+  card.append(el("p", "sub", trainDays === 0
+    ? "Ainda sem treinos."
+    : trainDays + (trainDays === 1 ? " dia de treino, " : " dias de treino, ") + (ids.size === 0 ? "exercícios ainda não escolhidos." : ids.size + (ids.size === 1 ? " exercício." : " exercícios."))));
+
+  const btns = el("div", "sbtns");
+  if(!isActive){
+    const use = el("button", "use", "Usar esta divisão"); use.type = "button";
+    use.addEventListener("click", () => useSplit(s.id));
+    btns.append(use);
+  }
+  const ren = el("button", "ghost", "Renomear"); ren.type = "button";
+  ren.addEventListener("click", () => { renaming = s.id; delArmed = null; render(); });
+  const dup = el("button", "ghost", "Duplicar"); dup.type = "button";
+  dup.addEventListener("click", () => addSplit(s.id));
+  btns.append(ren, dup);
+  if(!isActive){
+    const del = el("button", "ghost del", delArmed === s.id ? "Toque de novo para excluir" : "Excluir"); del.type = "button";
+    del.addEventListener("click", () => {
+      if(delArmed !== s.id){ delArmed = s.id; renaming = null; render(); return; }
+      deleteSplit(s.id);
+    });
+    btns.append(del);
+  }
+  card.append(btns);
+  return card;
+}
+
+async function useSplit(id){
+  const sp = splitsWithPlan();
+  const target = sp.list.find(s => s.id === id); if(!target) return;
+  sp.active = id;
+  const nextPlan = normalizePlan(target.days);
+  try{ await putMany([["plan", {days:nextPlan, archive}], ["splits", sp]]); }
+  catch(e){ splitSay("Não deu para trocar de divisão neste aparelho. Tente de novo.", true); return; }
+  plan = nextPlan; splits = sp;
+  evoId = null; renaming = null; delArmed = null;
+  render();
+  splitSay("Em uso agora: " + target.name + ". Os treinos de cada dia já estão na aba Treino.");
+}
+
+async function addSplit(copyOf){
+  const sp = splitsWithPlan();
+  let s;
+  if(copyOf){
+    const src = sp.list.find(x => x.id === copyOf); if(!src) return;
+    s = {id:newSplitId(), name:("Cópia de " + src.name).slice(0,40), days:clone(src.days)};
+    sp.list.splice(sp.list.indexOf(src) + 1, 0, s);
+  } else {
+    s = {id:newSplitId(), name:"Nova divisão", days:blankDays()};
+    sp.list.push(s);
+  }
+  try{ await putMany([["splits", sp]]); }
+  catch(e){ splitSay("Não deu para criar a divisão neste aparelho. Tente de novo.", true); return; }
+  splits = sp; renaming = s.id; delArmed = null;
+  render();
+  splitSay(copyOf ? "Cópia criada. Os exercícios repetidos continuam o mesmo histórico de cargas." : "Divisão criada. Dê um nome a ela.");
+}
+
+async function renameSplit(id, name){
+  const n = String(name || "").trim().slice(0,40);
+  if(!n){ splitSay("Dê um nome à divisão.", true); return; }
+  const sp = splitsWithPlan();
+  const s = sp.list.find(x => x.id === id); if(!s) return;
+  s.name = n;
+  try{ await putMany([["splits", sp]]); }
+  catch(e){ splitSay("Não deu para renomear neste aparelho. Tente de novo.", true); return; }
+  splits = sp; renaming = null;
+  render();
+  splitSay("Nome salvo.");
+}
+
+async function deleteSplit(id){
+  if(id === splits.active) return;
+  const sp = splitsWithPlan();
+  const gone = sp.list.find(x => x.id === id); if(!gone) return;
+  sp.list = sp.list.filter(x => x.id !== id);
+  // Exercícios com histórico que só existiam nessa divisão continuam aparecendo na aba Evolução.
+  const stillUsed = new Set();
+  sp.list.forEach(x => ORDER.forEach(i => { if(x.days[i]) x.days[i].ex.forEach(e => stillUsed.add(e.id)); }));
+  const arch = Object.assign({}, archive);
+  ORDER.forEach(i => { if(gone.days[i]) gone.days[i].ex.forEach(e => {
+    if(!stillUsed.has(e.id) && !arch[e.id] && mem.has("hist:" + e.id)) arch[e.id] = e.name;
+  }); });
+  try{ await putMany([["plan", {days:plan, archive:arch}], ["splits", sp]]); }
+  catch(e){ splitSay("Não deu para excluir neste aparelho. Tente de novo.", true); return; }
+  splits = sp; archive = arch; delArmed = null;
+  render();
+  splitSay("Divisão “" + gone.name + "” excluída. O histórico de cargas dos exercícios continua guardado.");
 }
 
 /* ================= Evolution view ================= */
@@ -651,19 +922,22 @@ async function renderEvo(main){
   headBlock(main, "Evolução", "Escolha um exercício para ver como as cargas evoluíram.", null);
   const wrap = el("div", "evo");
   const sel = document.createElement("select");
-  const groups = {};
-  ORDER.forEach(i => {
-    if(!plan[i] || !plan[i].ex.length) return;
-    const g = document.createElement("optgroup"); g.label = plan[i].name + " (" + ABBR[i] + ")";
-    plan[i].ex.forEach(x => { const o = document.createElement("option"); o.value = x.id; o.textContent = x.name; g.append(o); });
+  const listed = new Set();
+  const group = (label, items) => {
+    const fresh = items.filter(x => !listed.has(x.id));
+    if(!fresh.length) return;
+    const g = document.createElement("optgroup"); g.label = label;
+    fresh.forEach(x => { listed.add(x.id); const o = document.createElement("option"); o.value = x.id; o.textContent = x.name; g.append(o); });
     sel.append(g);
+  };
+  ORDER.forEach(i => { if(plan[i]) group(plan[i].name + " (" + ABBR[i] + ")", plan[i].ex); });
+  // Exercícios das outras divisões salvas continuam com o histórico deles.
+  if(splits) splits.list.forEach(s => {
+    if(s.id === splits.active) return;
+    const items = []; ORDER.forEach(i => { if(s.days[i]) items.push(...s.days[i].ex); });
+    group(s.name + " (outra divisão)", items);
   });
-  const arch = Object.entries(archive);
-  if(arch.length){
-    const g = document.createElement("optgroup"); g.label = "Exercícios que saíram do treino";
-    arch.forEach(([id,n]) => { const o = document.createElement("option"); o.value = id; o.textContent = n; g.append(o); });
-    sel.append(g);
-  }
+  group("Exercícios que saíram do treino", Object.entries(archive).map(([id, name]) => ({id, name})));
   const ids = Array.from(sel.querySelectorAll("option")).map(o => o.value);
   if(!ids.length){ wrap.append(el("p", "empty", "Nenhum exercício cadastrado ainda.")); main.append(wrap, backupSection()); return; }
   if(!evoId || !ids.includes(evoId)){
@@ -762,7 +1036,7 @@ function backupData(){
   mem.forEach((v, k) => {
     if(typeof k === "string" && k.startsWith("hist:") && v && Array.isArray(v.sessions) && v.sessions.length) h[k.slice(5)] = v;
   });
-  return {app:BACKUP_APP, version:1, exportedAt:new Date().toISOString(), plan:{days:plan, archive}, hist:h};
+  return {app:BACKUP_APP, version:2, exportedAt:new Date().toISOString(), plan:{days:plan, archive}, splits:splitsWithPlan(), hist:h};
 }
 function backupFile(){
   return new File([JSON.stringify(backupData(), null, 1)], "treino-backup-" + isoToday() + ".json", {type:"application/json"});
@@ -844,7 +1118,11 @@ async function importBackup(f, say){
   }
   const arch = {};
   if(data.plan.archive && typeof data.plan.archive === "object") Object.entries(data.plan.archive).forEach(([k,v]) => arch[String(k)] = String(v));
-  const entries = [["plan", {days:normalizePlan(data.plan.days), archive:arch}]];
+  const days = normalizePlan(data.plan.days);
+  const entries = [["plan", {days, archive:arch}]];
+  // Backups da versão 2 trazem as divisões. Os antigos (versão 1) viram a divisão atual + o Arnold split.
+  const sp = normalizeSplits(data.splits);
+  if(sp){ sp.list.find(s => s.id === sp.active).days = clone(days); entries.push(["splits", sp]); }
   let n = 0, sessions = 0;
   Object.entries(data.hist).forEach(([id, v]) => {
     const s = cleanSessions(v && v.sessions);
@@ -852,7 +1130,8 @@ async function importBackup(f, say){
   });
   const when = fmtDateTime(data.exportedAt) || "data desconhecida";
   const ok = confirm("Importar o backup de " + when + "?\n\n" +
-    "Ele tem " + n + (n===1 ? " exercício" : " exercícios") + " com histórico (" + sessions + (sessions===1 ? " registro" : " registros") + ").\n\n" +
+    "Ele tem " + n + (n===1 ? " exercício" : " exercícios") + " com histórico (" + sessions + (sessions===1 ? " registro" : " registros") + ")" +
+    (sp ? " e " + sp.list.length + (sp.list.length===1 ? " divisão de treino" : " divisões de treino") : "") + ".\n\n" +
     "O treino e o histórico que estão neste aparelho agora serão substituídos pelos do arquivo.");
   if(!ok){ say("Importação cancelada. Nada mudou."); return; }
   if(mem.has("meta")) entries.push(["meta", mem.get("meta")]);
@@ -861,7 +1140,8 @@ async function importBackup(f, say){
   Object.keys(hist).forEach(k => delete hist[k]);
   plan = clone(DEFAULT_PLAN); archive = {};
   applyPlanDoc(mem.get("plan"));
-  editing = null; evoId = null;
+  await ensureSplits();
+  editing = null; evoId = null; renaming = null; delArmed = null;
   render();
   const st = $("bkStatus"); if(st){ st.classList.remove("err"); st.textContent = "Backup importado: " + n + (n===1 ? " exercício" : " exercícios") + " com histórico."; }
 }
@@ -896,6 +1176,7 @@ function applyPlanDoc(doc){
 (async () => {
   try{ await loadAll(); }catch(e){ storageFailed = true; }
   applyPlanDoc(mem.get("plan"));
+  await ensureSplits();
   render();
   // Pede ao Android para não apagar os dados do app quando faltar espaço.
   try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist(); }catch(e){}

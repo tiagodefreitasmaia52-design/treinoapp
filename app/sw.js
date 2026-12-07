@@ -2,7 +2,7 @@
 // Guarda os arquivos do app no celular para ele abrir mesmo sem internet.
 // Quando mudar algum arquivo do app, troque o número da versão abaixo (v1 → v2…)
 // para o celular baixar tudo de novo.
-const VERSION = "treino-v1";
+const VERSION = "treino-v2";
 const FONTS = "treino-fontes";
 const ASSETS = [
   "./",
@@ -15,7 +15,8 @@ const ASSETS = [
 ];
 
 self.addEventListener("install", event => {
-  event.waitUntil(caches.open(VERSION).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+  // cache:"reload" garante que a versão nova venha do servidor, e não de uma cópia antiga do navegador.
+  event.waitUntil(caches.open(VERSION).then(c => c.addAll(ASSETS.map(u => new Request(u, {cache:"reload"})))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", event => {
